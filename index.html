@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="캐리어 에어컨과 함께하는 친환경 냉방 미션 리워드 서비스, Carrier GreenON"
+    />
+    <meta name="theme-color" content="#1677ff" />
+    <title>Carrier GreenON</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
+    <div class="app-shell">
+      <header class="top-bar">
+        <a class="brand" href="#home" aria-label="Carrier GreenON 홈">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M19.6 4.7C13.9 4.4 8.3 6 5.5 10.1c-2.1 3.1-1.2 6.8 1.6 8.8 2.7 1.9 6.6 1.4 8.7-1.1 2.8-3.4 3.3-8.4 3.8-13.1Z" />
+              <path class="brand-mark-line" d="M5.4 18.8c2.4-4.1 5.5-6.9 9.6-9" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>Carrier GreenON</strong>
+            <small>나의 냉방을 더 푸르게</small>
+          </span>
+        </a>
+
+        <button class="icon-button" type="button" aria-label="알림 확인">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+          </svg>
+          <span class="notification-dot" aria-hidden="true"></span>
+        </button>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <section class="page-panel is-active" id="home" data-page="home" aria-labelledby="home-title">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow" id="today-label">오늘의 GreenON</p>
+              <h1 id="home-title">반가워요, 그린 메이트!</h1>
+              <p>시원함은 그대로, 지구를 위한 냉방 습관을 시작해 보세요.</p>
+            </div>
+            <div class="profile-avatar" aria-label="그린 메이트 프로필">GM</div>
+          </div>
+
+          <section class="weather-card" aria-labelledby="weather-title" aria-live="polite">
+            <div class="weather-main">
+              <span class="weather-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="11" />
+                  <path d="M32 7v8M32 49v8M7 32h8M49 32h8M14.3 14.3l5.7 5.7M44 44l5.7 5.7M49.7 14.3 44 20M20 44l-5.7 5.7" />
+                </svg>
+              </span>
+              <div>
+                <div class="weather-label-row">
+                  <p class="section-kicker">CURRENT WEATHER</p>
+                  <span class="sample-badge is-loading" data-weather-source>날씨 불러오는 중</span>
+                </div>
+                <h2 id="weather-title"><span data-weather-location>서울</span>은 지금 <span data-weather-condition>맑음</span></h2>
+                <p class="weather-summary" data-weather-summary>햇볕이 강해요. 무리한 냉방보다 적정 온도를 지켜보세요.</p>
+                <p class="weather-meta"><span data-weather-updated>연결 준비 중</span> · <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">날씨 데이터: Open-Meteo</a></p>
+              </div>
+            </div>
+
+            <div class="weather-values">
+              <div class="temperature-value">
+                <strong><span data-weather-temperature>31</span><span aria-hidden="true">°</span></strong>
+                <span>외부 온도</span>
+              </div>
+              <div class="weather-divider" aria-hidden="true"></div>
+              <div class="humidity-value">
+                <span class="humidity-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3S6 10 6 15a6 6 0 0 0 12 0c0-5-6-12-6-12Z" /></svg>
+                </span>
+                <div>
+                  <strong><span data-weather-humidity>68</span>%</strong>
+                  <span>습도</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="wallet-summary-card" aria-labelledby="wallet-summary-title">
+            <div class="wallet-summary-main">
+              <span class="wallet-summary-icon" aria-hidden="true">P</span>
+              <div>
+                <p class="section-kicker">GREEN WALLET</p>
+                <h2 id="wallet-summary-title">현재 <strong><span data-current-points>0</span> P</strong></h2>
+                <p>미션으로 모은 포인트를 확인해 보세요.</p>
+              </div>
+            </div>
+            <button class="wallet-open-button" type="button" data-open-wallet>
+              지갑 보기
+              <span aria-hidden="true">→</span>
+            </button>
+          </section>
+
+          <section class="aircon-status-card" aria-labelledby="aircon-status-title" aria-live="polite">
+            <div class="aircon-status-header">
+              <div>
+                <div class="aircon-title-row">
+                  <p class="section-kicker">MY CARRIER</p>
+                  <span class="simulation-badge">SIMULATION</span>
+                </div>
+                <h2 id="aircon-status-title" data-aircon-name>거실 에어컨</h2>
+                <p>가상의 Carrier IoT 상태를 보여드려요.</p>
+              </div>
+              <span class="device-status-badge" data-aircon-status>
+                <span class="status-dot" aria-hidden="true"></span>
+                <span data-aircon-status-label>정상 작동</span>
+              </span>
+            </div>
+
+            <div class="aircon-status-body">
+              <div class="aircon-device-visual" aria-hidden="true">
+                <span class="device-spark device-spark-one">✦</span>
+                <span class="device-spark device-spark-two">✦</span>
+                <div class="device-unit">
+                  <span>Carrier</span>
+                  <i></i>
+                  <b></b>
+                </div>
+                <div class="device-wind device-wind-one"></div>
+                <div class="device-wind device-wind-two"></div>
+              </div>
+
+              <dl class="aircon-metrics">
+                <div class="aircon-metric metric-power">
+                  <dt>
+                    <span class="metric-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M12 2v9M6.3 5.7a8 8 0 1 0 11.4 0" /></svg>
+                    </span>
+                    POWER
+                  </dt>
+                  <dd data-aircon-power>ON</dd>
+                </div>
+                <div class="aircon-metric">
+                  <dt>
+                    <span class="metric-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M12 4v16M5.1 8l13.8 8M18.9 8 5.1 16" /><circle cx="12" cy="12" r="3" /></svg>
+                    </span>
+                    MODE
+                  </dt>
+                  <dd data-aircon-mode>냉방</dd>
+                </div>
+                <div class="aircon-metric metric-temperature" data-metric="temperature">
+                  <dt>
+                    <span class="metric-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0Z" /><path d="M12 17V9" /></svg>
+                    </span>
+                    설정온도
+                  </dt>
+                  <dd><span data-aircon-temperature>26</span>℃</dd>
+                </div>
+                <div class="aircon-metric">
+                  <dt>
+                    <span class="metric-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" /><path d="M12 10c-1-4 1-7 4-7 2 3 1 6-2 8M14 12c4-1 7 1 7 4-3 2-6 1-8-2M12 14c1 4-1 7-4 7-2-3-1-6 2-8M10 12c-4 1-7-1-7-4 3-2 6-1 8 2" /></svg>
+                    </span>
+                    FAN
+                  </dt>
+                  <dd data-aircon-fan>자동</dd>
+                </div>
+                <div class="aircon-metric">
+                  <dt>
+                    <span class="metric-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                    </span>
+                    사용시간
+                  </dt>
+                  <dd data-aircon-runtime>1시간 30분</dd>
+                </div>
+                <div class="aircon-metric metric-filter" data-metric="filter">
+                  <dt>
+                    <span class="metric-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 5v14M16 5v14M4 10h16M4 15h16" /></svg>
+                    </span>
+                    필터 상태
+                  </dt>
+                  <dd><span data-aircon-filter>92</span>% · <span data-aircon-filter-label>양호</span></dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="aircon-alert" data-aircon-alert role="alert" hidden>
+              <span class="aircon-alert-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z" /><path d="M12 9v5M12 17.5v.5" /></svg>
+              </span>
+              <div>
+                <strong data-aircon-alert-title>점검이 필요해요</strong>
+                <p data-aircon-alert-message></p>
+              </div>
+            </div>
+
+            <div class="simulation-panel" aria-labelledby="simulation-title">
+              <div class="simulation-heading">
+                <div>
+                  <p class="section-kicker">STATUS TEST</p>
+                  <h3 id="simulation-title">상태 시뮬레이션</h3>
+                </div>
+                <span>실제 기기 제어 아님</span>
+              </div>
+              <div class="scenario-buttons" role="group" aria-label="가상 에어컨 상태 선택">
+                <button class="scenario-button is-active" type="button" data-aircon-scenario="normal" aria-pressed="true">
+                  <span class="scenario-dot scenario-dot-blue" aria-hidden="true"></span>
+                  정상
+                </button>
+                <button class="scenario-button" type="button" data-aircon-scenario="filter" aria-pressed="false">
+                  <span class="scenario-dot scenario-dot-red" aria-hidden="true"></span>
+                  필터 점검
+                </button>
+                <button class="scenario-button" type="button" data-aircon-scenario="sensor" aria-pressed="false">
+                  <span class="scenario-dot scenario-dot-red" aria-hidden="true"></span>
+                  센서 오류
+                </button>
+              </div>
+            </div>
+
+            <p class="aircon-status-note">
+              <span aria-hidden="true">●</span>
+              마지막 업데이트 <time data-aircon-updated>방금 전</time>
+            </p>
+          </section>
+
+          <article class="hero-card" aria-label="GreenON 시작 안내">
+            <div class="hero-copy">
+              <span class="hero-badge">GREEN START</span>
+              <h2>오늘도 지구 온도를<br />함께 낮춰볼까요?</h2>
+              <p>작은 냉방 습관이 모이면<br />더 큰 초록 변화를 만들어요.</p>
+              <button class="primary-button" type="button" data-action="explore">둘러보기</button>
+            </div>
+
+            <div class="aircon-illustration" aria-hidden="true">
+              <span class="spark spark-one">✦</span>
+              <span class="spark spark-two">✦</span>
+              <div class="aircon-unit">
+                <span class="aircon-logo">Carrier</span>
+                <span class="aircon-light"></span>
+                <span class="aircon-vent"></span>
+              </div>
+              <div class="cool-wind wind-one"></div>
+              <div class="cool-wind wind-two"></div>
+              <div class="leaf leaf-one"></div>
+              <div class="leaf leaf-two"></div>
+            </div>
+          </article>
+
+          <section class="section-block" aria-labelledby="journey-title">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">GREEN JOURNEY</p>
+                <h2 id="journey-title">GreenON으로 할 수 있어요</h2>
+              </div>
+              <span class="step-label">STEP 1</span>
+            </div>
+
+            <div class="feature-grid">
+              <article class="feature-card feature-card-blue">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M8 19h8M9 22h6M8.6 15.5A7 7 0 1 1 15.4 15.5C14.5 16.3 14 17 14 18h-4c0-1-.5-1.7-1.4-2.5Z" />
+                    <path d="M9.5 11.5 11 13l3.5-4" />
+                  </svg>
+                </span>
+                <div>
+                  <span>01</span>
+                  <h3>미션에 도전해요</h3>
+                  <p>에너지를 아끼는 냉방 미션에 참여해요.</p>
+                </div>
+              </article>
+
+              <article class="feature-card feature-card-sky">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="8" />
+                    <path d="M12 8v8M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1 1.7-2.5 2-2.5.9-2.5 2 1.1 2 2.5 2 2.5-.9 2.5-2" />
+                  </svg>
+                </span>
+                <div>
+                  <span>02</span>
+                  <h3>포인트를 모아요</h3>
+                  <p>미션을 완료하고 GREEN POINT를 받아요.</p>
+                </div>
+              </article>
+
+              <article class="feature-card feature-card-mint">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 9h16l-1 11H5L4 9ZM8 9a4 4 0 0 1 8 0" />
+                    <path d="M9 13v1M15 13v1" />
+                  </svg>
+                </span>
+                <div>
+                  <span>03</span>
+                  <h3>리워드를 만나요</h3>
+                  <p>모은 포인트로 특별한 상품을 선택해요.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <aside class="tip-card" aria-label="오늘의 친환경 냉방 팁">
+            <span class="tip-icon" aria-hidden="true">🌿</span>
+            <div>
+              <p>TODAY'S GREEN TIP</p>
+              <strong>실내외 온도 차이를 5℃ 이내로 유지해 보세요.</strong>
+            </div>
+          </aside>
+        </section>
+
+        <section class="page-panel wallet-page" id="wallet" data-page="wallet" aria-labelledby="wallet-title" hidden>
+          <header class="wallet-page-header">
+            <button class="wallet-back-button" type="button" data-wallet-back aria-label="홈으로 돌아가기">
+              <span aria-hidden="true">←</span>
+            </button>
+            <div>
+              <p class="eyebrow">MY GREEN POINT</p>
+              <h1 id="wallet-title">GREEN WALLET</h1>
+              <p>작은 친환경 실천으로 모은 나의 포인트예요.</p>
+            </div>
+          </header>
+
+          <article class="wallet-balance-card" aria-labelledby="wallet-balance-title" aria-live="polite">
+            <div class="wallet-balance-top">
+              <span>GREEN POINT</span>
+              <span class="wallet-session-badge">SESSION DATA</span>
+            </div>
+            <div class="wallet-balance-main">
+              <span class="wallet-balance-coin" aria-hidden="true">P</span>
+              <div>
+                <p id="wallet-balance-title">현재 포인트</p>
+                <strong><span data-current-points>0</span> P</strong>
+              </div>
+            </div>
+            <p class="wallet-balance-note">현재는 새로고침하면 초기화되는 교육용 임시 포인트입니다.</p>
+            <button class="wallet-mission-button" type="button" data-wallet-mission>GREEN MISSION 참여하기</button>
+          </article>
+
+          <section class="wallet-history-card" aria-labelledby="wallet-history-title">
+            <div class="wallet-history-header">
+              <div>
+                <p class="section-kicker">POINT HISTORY</p>
+                <h2 id="wallet-history-title">포인트 내역</h2>
+              </div>
+              <span><span data-point-history-count>0</span>건</span>
+            </div>
+
+            <div class="point-history-filters" role="group" aria-label="포인트 내역 필터">
+              <button class="point-filter-button is-active" type="button" data-point-filter="all" aria-pressed="true">전체</button>
+              <button class="point-filter-button" type="button" data-point-filter="earn" aria-pressed="false">적립</button>
+              <button class="point-filter-button" type="button" data-point-filter="spend" aria-pressed="false">사용</button>
+            </div>
+
+            <ul class="point-history-list" data-point-history-list aria-live="polite"></ul>
+
+            <div class="point-history-empty" data-point-history-empty>
+              <span aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" /></svg>
+              </span>
+              <strong data-point-empty-title>아직 포인트 기록이 없어요</strong>
+              <p data-point-empty-message>GREEN MISSION에 성공하면 적립 내역이 여기에 표시돼요.</p>
+            </div>
+          </section>
+        </section>
+
+        <section class="page-panel mission-page" id="mission" data-page="mission" aria-labelledby="mission-title" hidden>
+          <header class="mission-page-header">
+            <div>
+              <p class="eyebrow">TODAY'S GREEN MISSION</p>
+              <h1 id="mission-title">오늘의 작은 실천</h1>
+              <p>에어컨을 똑똑하게 사용하고 지구를 위한 포인트를 모아보세요.</p>
+            </div>
+            <span class="mission-date" data-mission-date>오늘</span>
+          </header>
+
+          <article class="daily-mission-card" aria-labelledby="daily-mission-title">
+            <div class="mission-card-top">
+              <div class="mission-badges">
+                <span class="daily-badge">DAILY</span>
+                <span class="mission-status-badge" data-mission-status>참여 전</span>
+              </div>
+              <span class="mission-number">MISSION 01</span>
+            </div>
+
+            <div class="mission-card-main">
+              <div class="mission-visual" aria-hidden="true">
+                <div class="mission-leaf mission-leaf-left"></div>
+                <div class="mission-leaf mission-leaf-right"></div>
+                <span class="mission-thermometer">
+                  <svg viewBox="0 0 64 64"><path d="M37 36.5V15a9 9 0 0 0-18 0v21.5a15 15 0 1 0 18 0Z" /><path d="M28 46V23" /><circle cx="28" cy="47" r="6" /></svg>
+                </span>
+                <span class="mission-temperature"><span data-mission-temperature>26</span>℃</span>
+              </div>
+
+              <div class="mission-copy">
+                <p class="mission-category">ECO COOLING</p>
+                <span class="mission-weather-context is-loading" data-mission-weather-context>서울 날씨에 맞는 미션을 확인하고 있어요.</span>
+                <h2 id="daily-mission-title" data-mission-title>26℃로 지구를 지켜요</h2>
+                <p data-mission-description>설정온도를 26℃ 이상으로 유지하며 60분 동안 친환경 냉방을 실천해요.</p>
+
+                <div class="mission-reward" aria-label="예상 미션 보상">
+                  <span class="reward-coin" aria-hidden="true">P</span>
+                  <div>
+                    <small>미션 성공 보상</small>
+                    <strong>+<span data-mission-reward>300</span> GREEN POINT</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <section class="mission-conditions" aria-labelledby="mission-condition-title">
+              <div class="mission-section-heading">
+                <h3 id="mission-condition-title">미션 조건</h3>
+                <span>모두 지키면 성공!</span>
+              </div>
+              <dl class="condition-grid">
+                <div>
+                  <dt>
+                    <span aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                    </span>
+                    유지 시간
+                  </dt>
+                  <dd><span data-mission-duration>60</span>분</dd>
+                </div>
+                <div>
+                  <dt>
+                    <span aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0Z" /><path d="M12 17V9" /></svg>
+                    </span>
+                    설정온도
+                  </dt>
+                  <dd><span data-mission-temperature-condition>26</span>℃ 이상</dd>
+                </div>
+                <div>
+                  <dt>
+                    <span aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M12 2v9M6.3 5.7a8 8 0 1 0 11.4 0" /></svg>
+                    </span>
+                    에어컨
+                  </dt>
+                  <dd>POWER ON</dd>
+                </div>
+              </dl>
+            </section>
+
+            <section class="mission-progress-panel" data-mission-progress aria-labelledby="mission-progress-title" hidden>
+              <div class="mission-progress-heading">
+                <div>
+                  <p class="section-kicker">MISSION PROGRESS</p>
+                  <h3 id="mission-progress-title">미션 진행 현황</h3>
+                </div>
+                <strong><span data-progress-percent>0</span>%</strong>
+              </div>
+
+              <div class="mission-progress-summary">
+                <div>
+                  <small>진행 시간</small>
+                  <strong><span data-progress-minutes>0</span> / <span data-progress-goal>60</span>분</strong>
+                </div>
+                <span data-progress-step>0 / 2 STEP</span>
+              </div>
+
+              <div class="mission-progress-track" data-progress-track role="progressbar" aria-label="미션 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span data-progress-fill></span>
+              </div>
+
+              <div class="current-condition-grid" aria-label="현재 미션 조건">
+                <div data-current-condition="power">
+                  <small>현재 POWER</small>
+                  <strong data-current-power>ON</strong>
+                </div>
+                <div data-current-condition="temperature">
+                  <small>현재 설정온도</small>
+                  <strong><span data-current-temperature>26</span>℃</strong>
+                </div>
+              </div>
+
+              <div class="mission-warning" data-mission-warning role="alert" hidden>
+                <span aria-hidden="true">!</span>
+                <div>
+                  <strong data-mission-warning-title>미션 조건을 확인해 주세요</strong>
+                  <p data-mission-warning-message>조건을 다시 맞춘 뒤 시간을 진행해 주세요.</p>
+                </div>
+              </div>
+
+              <button class="mission-time-button" type="button" data-time-advance>
+                시간 +30분
+              </button>
+              <p class="mission-simulation-note">버튼을 누를 때마다 가상 시간이 30분씩 흐릅니다.</p>
+            </section>
+
+            <div class="mission-ready-state" data-mission-state aria-live="polite">
+              <span class="ready-state-icon" data-mission-state-icon aria-hidden="true">🌱</span>
+              <div>
+                <strong data-mission-state-title>아직 미션 참여 전이에요</strong>
+                <p id="mission-next-step" data-mission-state-message>준비가 되었다면 아래 버튼으로 참여해 보세요.</p>
+              </div>
+            </div>
+
+            <div class="mission-point-award" data-point-award aria-live="polite" hidden>
+              <span class="point-award-coin" aria-hidden="true">P</span>
+              <div>
+                <small>GREEN POINT 지급 완료</small>
+                <strong>+<span data-point-award-value>300</span> P</strong>
+              </div>
+              <span class="point-award-status">✓ 1회 지급</span>
+            </div>
+
+            <button class="mission-start-button" type="button" data-mission-start aria-describedby="mission-next-step">
+              미션 시작하기
+            </button>
+          </article>
+
+          <aside class="mission-guide-card">
+            <span aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 22V12M12 15c-4 0-7-2-7-6 4 0 7 2 7 6ZM12 12c0-4 3-7 7-7 0 4-3 7-7 7Z" /></svg>
+            </span>
+            <div>
+              <strong>실제 에어컨을 제어하지 않아요</strong>
+              <p>GreenON은 앞에서 만든 가상 IoT 데이터로 미션 상태를 확인합니다.</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="page-panel reward-shop-page" id="shop" data-page="shop" aria-labelledby="shop-title" hidden>
+          <header class="reward-shop-header">
+            <div>
+              <p class="eyebrow">GREEN REWARD SHOP</p>
+              <h1 id="shop-title">초록 리워드를 만나보세요</h1>
+              <p>친환경 냉방으로 모은 포인트를 기분 좋은 리워드로 바꿔요.</p>
+            </div>
+            <div class="shop-point-badge" aria-label="현재 GREEN POINT">
+              <span aria-hidden="true">P</span>
+              <div>
+                <small>MY POINT</small>
+                <strong><span data-current-points>0</span> P</strong>
+              </div>
+            </div>
+          </header>
+
+          <section class="reward-shop-banner" aria-label="리워드 숍 안내">
+            <div>
+              <span class="shop-banner-badge">GREEN PICK</span>
+              <h2>나와 지구를 위한<br />작은 선물</h2>
+              <p>상품 정보를 살펴보고 원하는 초록 리워드를 골라 보세요.</p>
+            </div>
+            <span class="shop-banner-gift" aria-hidden="true">🎁</span>
+          </section>
+
+          <div class="reward-category-filters" role="group" aria-label="리워드 상품 카테고리">
+            <button class="reward-category-button is-active" type="button" data-reward-category="ALL" aria-pressed="true">ALL</button>
+            <button class="reward-category-button" type="button" data-reward-category="FOOD" aria-pressed="false">FOOD</button>
+            <button class="reward-category-button" type="button" data-reward-category="LIFE" aria-pressed="false">LIFE</button>
+            <button class="reward-category-button" type="button" data-reward-category="CARRIER" aria-pressed="false">CARRIER</button>
+          </div>
+
+          <div class="reward-list-heading">
+            <div>
+              <p class="section-kicker">REWARD LIST</p>
+              <h2><span data-reward-category-label>전체</span> 상품</h2>
+            </div>
+            <span><span data-reward-count>0</span>개</span>
+          </div>
+
+          <div class="reward-product-grid" data-reward-product-list aria-live="polite"></div>
+
+          <div class="reward-product-empty" data-reward-product-empty hidden>
+            <span aria-hidden="true">🎁</span>
+            <strong>해당 카테고리 상품을 준비 중이에요</strong>
+            <p>다른 카테고리를 선택해 보세요.</p>
+          </div>
+
+          <section class="reward-order-section" data-reward-order-section tabindex="-1" aria-labelledby="reward-order-title">
+            <header class="reward-order-header">
+              <div>
+                <p class="section-kicker">PURCHASE HISTORY</p>
+                <h2 id="reward-order-title">나의 구매내역</h2>
+              </div>
+              <span>총 <b data-reward-order-count>0</b>건</span>
+            </header>
+
+            <ul class="reward-order-list" data-reward-order-list aria-live="polite" hidden></ul>
+
+            <div class="reward-order-empty" data-reward-order-empty>
+              <span aria-hidden="true">🧾</span>
+              <div>
+                <strong>아직 구매한 리워드가 없어요</strong>
+                <p>GREEN POINT로 상품을 구매하면 이곳에서 확인할 수 있어요.</p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="reward-detail-overlay" data-reward-detail-modal aria-hidden="true" hidden>
+          <button class="reward-detail-backdrop" type="button" data-reward-detail-close aria-label="상품 상세 닫기"></button>
+          <article class="reward-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="reward-detail-title">
+            <header class="reward-detail-header">
+              <div>
+                <p data-reward-detail-category>FOOD</p>
+                <h2 id="reward-detail-title" data-reward-detail-title>리워드 상품</h2>
+              </div>
+              <button class="reward-detail-close" type="button" data-reward-detail-close aria-label="상품 상세 닫기">×</button>
+            </header>
+
+            <div class="reward-detail-visual reward-tone-sky" data-reward-detail-visual>
+              <span data-reward-detail-icon aria-hidden="true">🎁</span>
+            </div>
+
+            <p class="reward-detail-description" data-reward-detail-description></p>
+
+            <dl class="reward-detail-info">
+              <div>
+                <dt>리워드 유형</dt>
+                <dd data-reward-detail-type></dd>
+              </div>
+              <div>
+                <dt>사용 방법</dt>
+                <dd data-reward-detail-use></dd>
+              </div>
+              <div>
+                <dt>유효기간</dt>
+                <dd data-reward-detail-validity></dd>
+              </div>
+            </dl>
+
+            <div class="reward-detail-point-summary">
+              <div>
+                <span>MY GREEN POINT</span>
+                <strong><span data-current-points>0</span> P</strong>
+              </div>
+              <div>
+                <span>상품 가격</span>
+                <strong data-reward-detail-price>0 P</strong>
+              </div>
+            </div>
+
+            <div class="reward-purchase-warning" data-reward-purchase-warning role="alert" hidden>
+              <span aria-hidden="true">!</span>
+              <div>
+                <strong>GREEN POINT가 부족해요</strong>
+                <p id="reward-purchase-warning-message">구매하려면 <b><span data-reward-shortage>0</span> P</b>가 더 필요해요.</p>
+              </div>
+            </div>
+
+            <section class="reward-purchase-confirmation" data-reward-purchase-confirmation aria-labelledby="reward-confirm-title" hidden>
+              <p class="section-kicker">PURCHASE CHECK</p>
+              <h3 id="reward-confirm-title">이 리워드를 구매할까요?</h3>
+              <div>
+                <span data-reward-confirm-name>리워드 상품</span>
+                <strong data-reward-confirm-price>0 P</strong>
+              </div>
+              <p>구매하면 GREEN POINT가 즉시 차감돼요.</p>
+              <div class="reward-purchase-actions">
+                <button type="button" data-reward-purchase-cancel>취소</button>
+                <button type="button" data-reward-purchase-confirm>구매 확정</button>
+              </div>
+            </section>
+
+            <div class="reward-purchase-success" data-reward-purchase-success role="status" aria-live="polite" hidden>
+              <span aria-hidden="true">✓</span>
+              <div>
+                <strong>구매가 완료됐어요</strong>
+                <p><span data-reward-success-name>리워드 상품</span> · 남은 포인트 <b><span data-reward-remaining-points>0</span> P</b></p>
+                <button type="button" data-view-reward-orders>구매내역 보기</button>
+              </div>
+            </div>
+
+            <button class="reward-purchase-button" type="button" data-reward-purchase>포인트로 구매하기</button>
+          </article>
+        </section>
+
+        <section class="page-panel report-page" id="report" data-page="report" aria-labelledby="report-title" hidden>
+          <header class="report-page-header">
+            <button class="report-back-button" type="button" data-report-back aria-label="MY 화면으로 돌아가기"><span aria-hidden="true">←</span></button>
+            <div>
+              <p class="eyebrow">GREEN REPORT</p>
+              <h1 id="report-title">오늘의 초록 실천 리포트</h1>
+              <p>친환경 냉방 미션부터 포인트와 리워드까지 한눈에 확인해요.</p>
+            </div>
+            <time class="report-date" data-report-date></time>
+          </header>
+
+          <article class="report-hero-card" data-report-hero>
+            <div><p class="section-kicker">SESSION SUMMARY</p><h2 data-report-headline>오늘의 초록 실천을 준비하고 있어요</h2><p data-report-description>미션을 시작하면 진행 상황이 이곳에 기록돼요.</p></div>
+            <span class="report-status-badge" data-report-status>참여 전</span>
+          </article>
+
+          <section class="report-metric-grid" aria-label="GREEN REPORT 핵심 지표">
+            <article><span aria-hidden="true">⏱️</span><small>미션 실천 시간</small><strong><b data-report-minutes>0</b>분</strong></article>
+            <article><span aria-hidden="true">✓</span><small>미션 달성률</small><strong><b data-report-mission-rate>0</b>%</strong></article>
+            <article><span aria-hidden="true">P</span><small>누적 적립</small><strong><b data-report-earned>0</b> P</strong></article>
+            <article><span aria-hidden="true">🎁</span><small>리워드 구매</small><strong><b data-report-orders>0</b>건</strong></article>
+          </section>
+
+          <div class="report-detail-grid">
+            <article class="report-mission-card" data-report-mission-card>
+              <header><div><p class="section-kicker">TODAY'S MISSION</p><h2>26℃ 친환경 냉방</h2></div><strong data-report-mission-label>참여 전</strong></header>
+              <div class="report-mission-progress-copy"><span><b data-report-progress-minutes>0</b> / <span data-report-goal-minutes>60</span>분</span><strong><span data-report-progress-percent>0</span>%</strong></div>
+              <div class="report-mission-progress" data-report-progress role="progressbar" aria-label="오늘의 미션 달성률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-report-progress-fill></span></div>
+              <p data-report-mission-message>설정온도 26℃ 이상을 유지하며 미션에 참여해 보세요.</p>
+            </article>
+
+            <article class="report-level-card">
+              <p class="section-kicker">MY GREEN LEVEL</p>
+              <div class="report-level-overview"><span data-report-level-icon aria-hidden="true">🌰</span><div><small data-report-level-number>LEVEL 1</small><h2 data-report-level-name>GREEN SEED</h2><p data-report-level-description>첫 친환경 냉방을 준비하는 단계예요.</p></div></div>
+              <div class="report-level-progress" data-report-level-progress role="progressbar" aria-label="다음 GREEN LEVEL 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-report-level-progress-fill></span></div>
+              <strong class="report-level-next" data-report-level-next>다음 레벨까지 600 P</strong>
+            </article>
+          </div>
+
+          <section class="report-point-card" aria-labelledby="report-point-title">
+            <header><div><p class="section-kicker">POINT FLOW</p><h2 id="report-point-title">GREEN POINT 흐름</h2></div><strong>현재 <b data-report-balance>0</b> P</strong></header>
+            <div class="report-point-row"><div><span>적립</span><strong>+<b data-report-earned-detail>0</b> P</strong></div><div class="report-point-track is-earned"><span data-report-earned-bar></span></div></div>
+            <div class="report-point-row"><div><span>사용</span><strong>-<b data-report-spent>0</b> P</strong></div><div class="report-point-track is-spent"><span data-report-spent-bar></span></div></div>
+          </section>
+
+          <aside class="report-scope-note"><span aria-hidden="true">ⓘ</span><p><strong>현재 세션의 시뮬레이션 기록이에요.</strong> Supabase 데이터 저장 단계가 완료되면 사용자별 누적 리포트로 전환할 예정이에요.</p></aside>
+          <div class="report-actions"><button type="button" data-report-mission>미션 실천하기</button><button type="button" data-report-my>MY로 돌아가기</button></div>
+        </section>
+
+        <section class="page-panel auth-page" id="my" data-page="my" aria-labelledby="my-title" hidden>
+          <header class="auth-hero">
+            <div>
+              <p class="eyebrow">WELCOME TO GREENON</p>
+              <h1 id="my-title" data-my-hero-title>초록 습관을 함께 시작해요</h1>
+              <p data-my-hero-description>내 미션과 GREEN POINT를 안전하게 보관할 계정을 만들어 보세요.</p>
+            </div>
+            <span class="auth-hero-icon" data-my-hero-icon aria-hidden="true">🌱</span>
+          </header>
+
+          <div class="auth-layout">
+            <section class="auth-form-card" aria-labelledby="signup-title">
+              <div data-auth-entry>
+                <div class="auth-form-heading">
+                  <div>
+                    <p class="section-kicker" data-auth-kicker>CREATE ACCOUNT</p>
+                    <h2 id="signup-title" data-auth-title>회원가입</h2>
+                  </div>
+                  <span class="supabase-connection-badge"><i aria-hidden="true"></i> SUPABASE</span>
+                </div>
+
+                <div class="auth-mode-switch" role="tablist" aria-label="계정 메뉴">
+                  <button class="auth-mode-button is-active" type="button" role="tab" aria-selected="true" data-auth-mode="signup">회원가입</button>
+                  <button class="auth-mode-button" type="button" role="tab" aria-selected="false" data-auth-mode="login">로그인</button>
+                </div>
+
+                <form class="signup-form" data-signup-form data-auth-panel="signup" novalidate>
+                <label class="auth-field">
+                  <span>닉네임</span>
+                  <input type="text" name="displayName" autocomplete="nickname" minlength="2" maxlength="20" placeholder="예: 초록바람" aria-describedby="signup-display-name-message" />
+                  <small id="signup-display-name-message" data-field-error="displayName" data-default-message="2~20자의 닉네임을 입력해 주세요.">2~20자의 닉네임을 입력해 주세요.</small>
+                </label>
+
+                <label class="auth-field">
+                  <span>이메일</span>
+                  <input type="email" name="email" autocomplete="email" placeholder="greenon@example.com" aria-describedby="signup-email-message" />
+                  <small id="signup-email-message" data-field-error="email" data-default-message="가입 확인 메일을 받을 주소예요.">가입 확인 메일을 받을 주소예요.</small>
+                </label>
+
+                <label class="auth-field">
+                  <span>비밀번호</span>
+                  <input type="password" name="password" autocomplete="new-password" minlength="8" placeholder="영문과 숫자를 포함한 8자 이상" aria-describedby="signup-password-message" />
+                  <small id="signup-password-message" data-field-error="password" data-default-message="영문과 숫자를 포함해 8자 이상 입력해 주세요.">영문과 숫자를 포함해 8자 이상 입력해 주세요.</small>
+                </label>
+
+                <label class="auth-field">
+                  <span>비밀번호 확인</span>
+                  <input type="password" name="passwordConfirm" autocomplete="new-password" minlength="8" placeholder="비밀번호를 한 번 더 입력해 주세요" aria-describedby="signup-password-confirm-message" />
+                  <small id="signup-password-confirm-message" data-field-error="passwordConfirm" data-default-message="위에서 입력한 비밀번호와 같아야 해요.">위에서 입력한 비밀번호와 같아야 해요.</small>
+                </label>
+
+                <label class="auth-consent">
+                  <input type="checkbox" name="consent" aria-describedby="signup-consent-message" />
+                  <span><b>필수</b> 서비스 이용 및 개인정보 처리에 동의해요.</span>
+                </label>
+                <small class="auth-consent-message" id="signup-consent-message" data-field-error="consent" data-default-message="계정을 만들려면 필수 동의가 필요해요.">계정을 만들려면 필수 동의가 필요해요.</small>
+
+                <div class="auth-form-status" data-signup-status role="status" aria-live="polite" hidden></div>
+
+                <button class="signup-submit-button" type="submit" data-signup-submit>Supabase로 회원가입</button>
+                </form>
+
+                <p class="auth-next-step" data-auth-panel="signup">이미 계정이 있나요? <button class="auth-text-button" type="button" data-auth-mode="login">로그인하기</button></p>
+
+                <form class="login-form" data-login-form data-auth-panel="login" novalidate hidden>
+                <label class="auth-field">
+                  <span>이메일</span>
+                  <input type="email" name="email" autocomplete="email" placeholder="greenon@example.com" aria-describedby="login-email-message" />
+                  <small id="login-email-message" data-login-field-error="email" data-default-message="가입한 이메일 주소를 입력해 주세요.">가입한 이메일 주소를 입력해 주세요.</small>
+                </label>
+
+                <label class="auth-field">
+                  <span>비밀번호</span>
+                  <input type="password" name="password" autocomplete="current-password" placeholder="비밀번호를 입력해 주세요" aria-describedby="login-password-message" />
+                  <small id="login-password-message" data-login-field-error="password" data-default-message="회원가입 때 만든 비밀번호를 입력해 주세요.">회원가입 때 만든 비밀번호를 입력해 주세요.</small>
+                </label>
+
+                <div class="auth-form-status" data-login-status role="status" aria-live="polite" hidden></div>
+
+                <button class="login-submit-button" type="submit" data-login-submit>Supabase로 로그인</button>
+                </form>
+
+                <p class="auth-next-step" data-auth-panel="login" hidden>아직 계정이 없나요? <button class="auth-text-button" type="button" data-auth-mode="signup">회원가입하기</button></p>
+              </div>
+
+              <section class="my-dashboard" data-auth-session aria-labelledby="auth-session-title" hidden>
+                <header class="my-profile-overview">
+                  <span class="my-profile-avatar" data-auth-session-avatar aria-hidden="true">G</span>
+                  <div>
+                    <p class="section-kicker">MY GREENON</p>
+                    <h2 id="auth-session-title"><span data-auth-session-name>GreenON 사용자</span>님, 반가워요!</h2>
+                    <p data-auth-session-email></p>
+                  </div>
+                  <span class="my-connected-badge"><i aria-hidden="true"></i> 연결됨</span>
+                </header>
+
+                <section class="my-summary-section" aria-labelledby="my-summary-title">
+                  <div class="my-section-heading">
+                    <div>
+                      <p class="section-kicker">TODAY AT A GLANCE</p>
+                      <h3 id="my-summary-title">나의 활동 요약</h3>
+                    </div>
+                    <span>현재 세션 기준</span>
+                  </div>
+
+                  <div class="my-summary-grid">
+                    <button class="my-summary-card is-point" type="button" data-my-destination="wallet">
+                      <span aria-hidden="true">P</span>
+                      <small>GREEN POINT</small>
+                      <strong><b data-current-points>0</b> P</strong>
+                      <em>지갑 보기 →</em>
+                    </button>
+                    <button class="my-summary-card is-mission" type="button" data-my-destination="mission">
+                      <span aria-hidden="true">🌱</span>
+                      <small>성공한 미션</small>
+                      <strong><b data-my-mission-count>0</b>건</strong>
+                      <em data-my-mission-state>참여 전 →</em>
+                    </button>
+                    <button class="my-summary-card is-reward" type="button" data-my-destination="shop">
+                      <span aria-hidden="true">🎁</span>
+                      <small>리워드 구매</small>
+                      <strong><b data-my-order-count>0</b>건</strong>
+                      <em>구매내역 보기 →</em>
+                    </button>
+                  </div>
+                </section>
+
+                <section class="green-level-section" aria-labelledby="green-level-title">
+                  <div class="my-section-heading">
+                    <div>
+                      <p class="section-kicker">GREEN LEVEL</p>
+                      <h3 id="green-level-title">나의 친환경 성장</h3>
+                    </div>
+                    <span>누적 적립 기준</span>
+                  </div>
+
+                  <article class="green-level-card" data-green-level-card>
+                    <header class="green-level-header">
+                      <span class="green-level-icon" data-green-level-icon aria-hidden="true">🌰</span>
+                      <div>
+                        <p data-green-level-number>LEVEL 1</p>
+                        <h4 data-green-level-name>GREEN SEED</h4>
+                        <small data-green-level-description>첫 친환경 냉방을 준비하는 단계예요.</small>
+                      </div>
+                    </header>
+
+                    <div class="green-level-progress-copy">
+                      <span><b data-green-level-earned>0</b> P 누적 적립</span>
+                      <strong data-green-level-next>다음 레벨까지 600 P</strong>
+                    </div>
+                    <div class="green-level-progress" data-green-level-progress role="progressbar" aria-label="다음 GREEN LEVEL 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                      <span data-green-level-progress-fill></span>
+                    </div>
+
+                    <ol class="green-level-roadmap" aria-label="GREEN LEVEL 단계">
+                      <li data-green-level-step="seed"><span aria-hidden="true">🌰</span><small>LEVEL 1</small><b>SEED</b></li>
+                      <li data-green-level-step="sprout"><span aria-hidden="true">🌱</span><small>LEVEL 2</small><b>SPROUT</b></li>
+                      <li data-green-level-step="leaf"><span aria-hidden="true">🍃</span><small>LEVEL 3</small><b>LEAF</b></li>
+                      <li data-green-level-step="forest"><span aria-hidden="true">🌳</span><small>LEVEL 4</small><b>FOREST</b></li>
+                    </ol>
+                  </article>
+                  <p class="green-level-note">포인트를 사용해도 누적 적립 기록은 줄어들지 않아 레벨이 유지돼요.</p>
+                </section>
+
+                <section class="my-shortcut-section" aria-labelledby="my-shortcut-title">
+                  <div class="my-section-heading">
+                    <div>
+                      <p class="section-kicker">QUICK START</p>
+                      <h3 id="my-shortcut-title">바로가기</h3>
+                    </div>
+                  </div>
+                  <div class="my-shortcut-grid">
+                    <button type="button" data-my-destination="mission"><span aria-hidden="true">❄️</span><b>오늘의 미션</b><small>친환경 냉방 실천하기</small></button>
+                    <button type="button" data-my-destination="wallet"><span aria-hidden="true">💳</span><b>GREEN WALLET</b><small>포인트 내역 확인하기</small></button>
+                    <button type="button" data-my-destination="shop"><span aria-hidden="true">🎁</span><b>REWARD SHOP</b><small>리워드 둘러보기</small></button>
+                    <button type="button" data-my-destination="report"><span aria-hidden="true">📊</span><b>GREEN REPORT</b><small>초록 실천 한눈에 보기</small></button>
+                  </div>
+                </section>
+
+                <section class="my-account-section" aria-labelledby="my-account-title">
+                  <div class="my-account-heading">
+                    <span aria-hidden="true">🔒</span>
+                    <div>
+                      <p class="section-kicker">SUPABASE ACCOUNT</p>
+                      <h3 id="my-account-title">계정 연결</h3>
+                      <p data-auth-session-email></p>
+                    </div>
+                  </div>
+
+                  <div class="auth-form-status" data-logout-status role="status" aria-live="polite" hidden></div>
+
+                  <button class="logout-button" type="button" data-logout>이 기기에서 로그아웃</button>
+                  <small class="logout-scope-note">다른 기기나 브라우저의 로그인 상태는 유지돼요.</small>
+                </section>
+              </section>
+            </section>
+
+            <aside class="auth-security-card">
+              <span aria-hidden="true">🔒</span>
+              <div>
+                <p class="section-kicker">SAFE GREENON</p>
+                <h2>계정을 안전하게 지켜요</h2>
+                <ul>
+                  <li>비밀번호는 GreenON 코드에 저장하지 않아요.</li>
+                  <li>Supabase Auth가 계정과 확인 메일을 관리해요.</li>
+                  <li>공개용 publishable key만 브라우저에서 사용해요.</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="주요 메뉴">
+        <a class="nav-item is-active" href="#home" data-nav="home" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3V11Z" /></svg>
+          <span>홈</span>
+        </a>
+        <a class="nav-item" href="#mission" data-nav="mission">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12M12 15c-4 0-7-2-7-6 4 0 7 2 7 6ZM12 12c0-4 3-7 7-7 0 4-3 7-7 7Z" /></svg>
+          <span>미션</span>
+        </a>
+        <a class="nav-item" href="#shop" data-nav="shop">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v11H4V10ZM2 6h20v4H2V6ZM12 6v15M12 6H8.5A2.5 2.5 0 1 1 11 3.5L12 6ZM12 6h3.5A2.5 2.5 0 1 0 13 3.5L12 6Z" /></svg>
+          <span>리워드</span>
+        </a>
+        <a class="nav-item" href="#my" data-nav="my">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+          <span>MY</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="./supabase-config.js"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

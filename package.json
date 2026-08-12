@@ -1,0 +1,13 @@
+{
+  "name": "carrier-greenon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Carrier GreenON ESG 친환경 냉방 미션 리워드 웹앱",
+  "scripts": {
+    "generate:config": "node scripts/generate-supabase-config.cjs",
+    "build": "node scripts/build.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

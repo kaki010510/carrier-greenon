@@ -1,0 +1,12 @@
+# Render의 Linux 빌드 환경에서도 같은 줄바꿈을 사용합니다.
+* text=auto
+
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
