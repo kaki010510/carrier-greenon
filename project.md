@@ -17,4 +17,4 @@
 - [x] GREEN LEVEL
 - [x] GREEN REPORT
 - [x] 모바일 반응형
-- [ ] localStorage 저장
+- [x] localStorage 저장
